@@ -13,11 +13,13 @@
 \usepackage{amsmath}   % align*, \text
 \usepackage{amssymb}   % \mathbb
 \usepackage{braket}    % \bra, \ket
+\usepackage{hyperref}   % clickable cross-references to defs/sections
 \DeclareMathOperator{\Tr}{Tr}   % \Tr (needs amsmath)
 % ,,,- colours matching the lecture notes ,,,-
 \definecolor{defmaroon}{RGB}{130,10,80}      % dark header of Definition boxes
 \definecolor{deflav}{RGB}{237,233,247}       % pale lavender body of Definition boxes
 \definecolor{hlpink}{RGB}{255,150,205}       % bright pink/purple highlighter used in the notes
+\hypersetup{colorlinks=true, linkcolor=defmaroon, citecolor=defmaroon, urlcolor=defmaroon, breaklinks=true}
 
 \tcbset{
   defstyle/.style={
@@ -51,6 +53,7 @@
 \end{center}
 
 \section*{1. Operational framework}
+\label{sec:1}
 \begin{defbox}{Def 1.1: System \& State}
 A \emph{system} $S$: any collection of physical degrees of freedom admitting a closed, consistent description.
 A \emph{state} $\rho$ of $S$: an equivalence class of experimental procedures giving the same statistics for \emph{all} measurements on $S$.
@@ -60,6 +63,7 @@ Operationalism: describe physics purely via actions performed and the statistics
 Only two things can ever be done to a system: \textbf{(i) transform $S$}, \textbf{(ii) measure $S$}.
 
 \section*{2. Classical systems}
+\label{sec:2}
 Example: $S\in\{\text{red,green,blue}\}$. A general state is a probability vector
 $$\mathbf r=(\,\mathrm{prob(red)},\mathrm{prob(green)},\mathrm{prob(blue)}\,).$$
 If we may be uncertain about $S$, the most general state of $S$ is a \emph{probability distribution} $\mathbf r$ over the possibilities.
@@ -86,6 +90,7 @@ $\mathbf r=(r_0,\dots,r_{n-1})$ with (i) non-negativity $r_i\ge0$, (ii) normalis
 (1-dim: line segment; 2-dim: triangle; 3-dim: tetrahedron; a $d$-dim system has a $(d\!-\!1)$-dim simplex.)
 
 \subsection*{2.1 Evolution \& measurement}
+\label{sec:2.1}
 Any physical transformation must be represented by a \emph{linear} map $\mathbf r\to L\mathbf r=\mathbf s$ 
 (linearity $\Leftrightarrow$ convex mixtures are respected $\Leftrightarrow$ no faster-than-light signalling).
 
@@ -96,6 +101,7 @@ $\mathcal M=\{\mathbf m_0,\dots,\mathbf m_{d-1}\}$ s.t.\ (i) non-negativity: com
 \end{defbox}
 
 \subsection*{2.2 Information-theoretic irrelevance}
+\label{sec:2.2}
 The formalism deliberately: does \emph{not} commit to a specific system, mention classical dynamical laws, or reference specific observables (position, momentum, \dots). This abstraction is what lets classical and quantum theory sit under one common roof.
 
 \textbf{Continuum quibble:} any feature $F$ that depends on a discrete vs.\ continuum description cannot be physical (every real measurement/transformation has finite resolution).
@@ -103,6 +109,7 @@ The formalism deliberately: does \emph{not} commit to a specific system, mention
 \textbf{DNA-base example:} $S\in\{A,T,G,C\}$, 4 pure states $\Rightarrow$ state space = \textbf{tetrahedron}, encodes up to 2 classical bits ($A\to00,\,T\to01,\,G\to10,\,C\to11$).
 
 \section*{3. Quantum theory}
+\label{sec:3}
 \textbf{Recipe from classical $\to$ quantum:}
 \begin{enumerate}
 \item vector $\mathbf x\ \to$ Hermitian matrix $X$
@@ -123,9 +130,11 @@ A linear map $\rho\to\mathcal E(\rho)$ such that $\sigma=\mathcal E(\rho)$ is \e
 \end{defbox}
 
 \subsection*{3.1 Classical $\subset$ quantum}
+\label{sec:3.1}
 Embed classical $\mathbf r\to\rho=\mathrm{diag}(r_0,\dots,r_d)$: all of classical theory lives on the \emph{diagonal}. The basis in which $\rho$ is diagonal is the \textbf{classical/computational basis} $\{|0\rangle,|1\rangle,\dots\}$ (fixed by the physics, e.g.\ cat: alive/dead). Off-diagonal entries = \emph{coherences} (superpositions); \textbf{decoherence} = coherences $\to0$.
 
 \subsection*{3.2 Qubit state space (Bloch ball)}
+\label{sec:3.2}
 $\rho=\begin{bmatrix}a&c\\c^*&b\end{bmatrix}$, $\mathrm{tr}(\rho){=}1\Rightarrow a{+}b{=}1$: 3 free real parameters.
 Pauli basis $\{\ii,X,Y,Z\}$:
 $X{=}\begin{bmatrix}0&1\\1&0\end{bmatrix}\!,\ Y{=}\begin{bmatrix}0&-i\\i&0\end{bmatrix}\!,\ Z{=}\begin{bmatrix}1&0\\0&-1\end{bmatrix}$
@@ -164,14 +173,17 @@ $\Tr(\rho^2) = \Tr\!\big[F(\rho\otimes\rho)\big]$, with $F$ the SWAP operator.
 \end{defbox}
 
 \subsection*{3.3 Higher dimensions}
+\label{sec:3.3}
 For a $d$-dim system, $\rho$ has $d$ real diagonal + $d(d-1)$ real off-diagonal parameters $\Rightarrow$ state space is \textbf{$(d^2-1)$-dimensional} (because we impose $tr(\rho)=1$ which reduce of one the dimensionality) (vs.\ classical $(d-1)$-dim simplex). Qutrit ($d{=}3$): 8-dimensional, has both curved \emph{and} flat faces, cannot be drawn.
 
 \section*{4. Ensembles \& purifications}
+\label{sec:4}
 \begin{defbox}{Def 2.5: Ensemble decomposition}
 $\rho=p_0\sigma_0+p_1\sigma_1+\cdots$ $\equiv$ prepare $\sigma_i$ w.p.\ $p_i$, then forget which. Qubit: $\rho=\tfrac12(\ii+(p\mathbf x+(1-p)\mathbf y)\cdot\boldsymbol\sigma)$; if $\mathbf y=-\mathbf x$: $\rho=\tfrac12\ii$.
 \end{defbox}
 
 \subsection*{4.1 Ensemble ambiguity paradox}
+\label{sec:4.1}
 A genuinely non-classical feature: convex combinations of \emph{different} pure-state ensembles can give the \emph{same} $\rho$, with \emph{no} measurement able to tell which ensemble was used.
 
 \emph{Example:} $\rho_z=\tfrac12|0\rangle\langle0|+\tfrac12|1\rangle\langle1|=\tfrac12\ii$ and $\rho_x=\tfrac12|+\rangle\langle+|+\tfrac12|-\rangle\langle-|=\tfrac12\ii$: $\rho_z=\rho_x$, yet prepared via completely different physical procedures (mixing $|0\rangle,|1\rangle$ vs.\ mixing $|+\rangle,|-\rangle$). No such ambiguity exists classically: every classical distribution has a \emph{unique} decomposition into simplex-vertex pure states.
@@ -179,11 +191,13 @@ A genuinely non-classical feature: convex combinations of \emph{different} pure-
 \emph{Eigendecomposition} always gives \emph{one} valid ensemble: $\rho=\sum_k \lambda_k|e_k\rangle\langle e_k|$ (eigenvalues $\lambda_k$, eigenvectors $|e_k\rangle$) $=$ prepare $|e_k\rangle\langle e_k|$ w.p.\ $\lambda_k$ --- but it is not unique.
 
 \subsection*{4.2 Multipartite systems}
+\label{sec:4.2}
 Bipartite state $\rho_{AB}$: Hermitian on $\mathcal H_{AB}$, $\mathrm{eigs}\ge0$, $\mathrm{tr}=1$.
 \emph{Product states:} $\rho_{AB}=\rho_A\otimes\rho_B$, $\rho_{A(B)}=\tfrac12(\ii+\mathbf a(\mathbf b)\cdot\boldsymbol\sigma)$.
 \emph{Entangled example (Bell state):} $\rho=|\phi^+\rangle\langle\phi^+|$,\ \ $|\phi^+\rangle=\tfrac1{\sqrt2}(|00\rangle+|11\rangle)$ --- \emph{not} a product state.
 
 \section*{5. Purifications}
+\label{sec:5}
 \emph{``Church of the Larger Hilbert Space.''}
 \begin{defbox}{Purification (existence)}
 For any mixed state $\rho_A$ of dimension $d_A$, there exists a pure state $|\Psi_{AB}\rangle$ on a larger system $AB$ such that
@@ -197,14 +211,17 @@ Check: $\mathrm{Tr}_B(|\Psi_{AB}\rangle\langle\Psi_{AB}|)=\sum_{k,k'}\sqrt{\lamb
 \textbf{Interpretation.} $|\Psi_{AB}\rangle$ is a genuine \emph{pure} state --- no randomness was needed to prepare it, and there's a measurement (projection onto $|\Psi_{AB}\rangle\langle\Psi_{AB}|$) that identifies it with certainty. If $B$ is inaccessible (never measured), $A$ alone looks exactly like the mixed ensemble ``$\lambda_k$ chance of $|c_k\rangle$.''
 
 \subsection*{5.1 Purifications are not unique}
+\label{sec:5.1}
 Applying \emph{any} unitary $U$ on $B$ alone gives another valid purification of the \emph{same} $\rho_A$:
 $$|\Phi_{AB}\rangle=(\ii_A\otimes U)|\Psi_{AB}\rangle,\quad\text{for any }U.$$
 Check: $\mathrm{Tr}(U|k\rangle\langle k'|U^\dagger)=\langle k'|U^\dagger U|k\rangle=\langle k'|k\rangle=\delta_{kk'}$ (unchanged), so $\mathrm{Tr}_B(|\Phi_{AB}\rangle\langle\Phi_{AB}|)=\sum_k\lambda_k|c_k\rangle\langle c_k|=\rho_A$ still. So there are \emph{infinitely many} purifications of any given state.
 
 \subsection*{5.2 Minimal purifying dimension}
+\label{sec:5.2}
 For a general ensemble $\rho=\sum_{i=1}^{K}p_i|x_i\rangle\langle x_i|$ ($K$ terms, not necessarily orthogonal), one purification is $|\phi\rangle=\sum_{i=1}^{K}\sqrt{p_i}\,|x_i\rangle|e_i\rangle$, using a $K$-dimensional environment. If $K>d_A$ this is wasteful: the \emph{efficient} purification instead uses the eigendecomposition, needing an environment of dimension only equal to the \textbf{rank of $\rho$} (number of non-zero eigenvalues, $\le d_A$).
 
 \subsection*{5.3 Proper vs.\ improper mixtures}
+\label{sec:5.3}
 Two routes to the \emph{same} qubit state $\rho_A=\tfrac12\ii$:
 \begin{enumerate}
 \item Toss a coin: prepare $|0\rangle$ if heads, $|1\rangle$ if tails.
@@ -221,9 +238,11 @@ Information-theoretically the two $\rho_A$'s are \emph{identical} --- no measure
 
 
 \section*{6. POVMs in depth}
+\label{sec:6}
 A POVM says \emph{nothing} about how the measurement is physically realised, nor about the post-measurement state --- it only fixes outcome probabilities (Def 2.2). For an observable $O=\sum_i\lambda_i\Pi_i$ built from a projective measurement, moments are computed via $\langle O^k\rangle=\mathrm{Tr}(\rho O^k)$.
 
 \subsection*{6.1 Projective measurements (the special case)}
+\label{sec:6.1}
 Projective measurements satisfy an \emph{extra} property beyond Def 2.2: \textbf{orthogonality} $M_iM_j=\delta_{ij}M_i$. It follows there are always exactly $d$ projectors $\{\Pi_i\}$ for a projective measurement on a $d$-dim system.
 
 If outcome $i$ is associated with a numerical value $\lambda_i$, we get the standard textbook picture: a Hermitian \emph{observable} $O=\sum_i\lambda_i\Pi_i$ (rank-1 case: $\Pi_i=|e_i\rangle\langle e_i|$), average value $\langle O\rangle_\rho=\mathrm{Tr}(\rho O)$, and post-measurement state $\Pi_i\rho\Pi_i$ (normalised) on obtaining $\lambda_i$.
@@ -233,19 +252,23 @@ If outcome $i$ is associated with a numerical value $\lambda_i$, we get the stan
 \textbf{Caveat:} recovering this ``standard story'' needs two \emph{extra}, non-essential assumptions: (1) labelling outcomes with numerical values; (2) associating each outcome with a specific post-measurement state via a rule s.t.\ a property already known with certainty is reproduced on remeasurement. Neither is required by Def 2.2 itself.
 
 \subsection*{6.2 Convex mixtures of projectors}
+\label{sec:6.2}
 $M=\{\tfrac12|0\rangle\langle0|,\tfrac12|1\rangle\langle1|,\tfrac12|+\rangle\langle+|,\tfrac12|-\rangle\langle-|\}$: positivity (eigs $0,\tfrac12$) \checkmark, normalisation (sums to $\ii$) \checkmark. \emph{Interpretation:} w.p.\ $\tfrac12$ measure $Z$, w.p.\ $\tfrac12$ measure $X$ --- a \emph{single} POVM measurement extracting information about \emph{both} the $X$- and $Z$-components of a state, impossible with any single projective measurement.
 
 \subsection*{6.3 State discrimination}
+\label{sec:6.3}
 Alice sends Bob a qubit prepared in either $|0\rangle$ or $|+\rangle=\tfrac1{\sqrt2}(|0\rangle+|1\rangle)$; no projective measurement (in the $Z$ or $X$ basis) identifies which with certainty. A POVM can distinguish them with certainty \emph{some} of the time, at the cost of an inconclusive result the rest of the time:
 $$M_1=\tfrac{\sqrt2}{1+\sqrt2}|1\rangle\langle1|,\quad M_2=\tfrac{\sqrt2}{1+\sqrt2}|-\rangle\langle-|,\quad M_3=\ii-M_1-M_2.$$
 Outcome 1 $\Rightarrow$ certainly not $|0\rangle$, so it was $|+\rangle$. Outcome 2 $\Rightarrow$ certainly not $|+\rangle$, so it was $|0\rangle$. Outcome 3 $\Rightarrow$ inconclusive. \textbf{Never misidentifies the state.}
 
 \subsection*{6.4 Non-rank-1 POVMs}
+\label{sec:6.4}
 Each $M_i$ can have more than one non-zero eigenvalue. \emph{Example} (2-qubit, $d{=}4$): $M_0=|\psi^-\rangle\langle\psi^-|$ (the singlet), $M_1=|\phi^+\rangle\langle\phi^+|+|\phi^-\rangle\langle\phi^-|+|\psi^+\rangle\langle\psi^+|$ --- asks ``is the system in the singlet state?'' ($M_0=$``yes'', eigs $(0,1)$; $M_1=$``no'', eigs $(1,1,1,0)$).
 
 \textbf{The number of measurement outcomes need not equal the system's dimension} $d$ (unlike a projective measurement, which always has exactly $d$ outcomes) --- reflecting the many different questions one can ask about the same system.
 
 \subsection*{6.5 Naimark's dilation theorem}
+\label{sec:6.5}
 \begin{defbox}{Naimark's Dilation Theorem}
 If $\{M_i\}_{i=1}^n$ is a POVM on $\mathcal H_A$ ($\dim d_A$), there exists a projective measurement $\{\Pi_i\}_{i=1}^n$ on a larger $\mathcal H_{A'}$ and an \emph{isometry} $V:\mathcal H_A\to\mathcal H_{A'}$ such that
 $$M_i=V^\dagger\Pi_i V\quad\forall i.$$
@@ -259,6 +282,7 @@ $$\mathrm{Tr}(V\rho_A V^\dagger \Pi_i)=\sum_{j,k}\mathrm{Tr}\big(\rho_A\sqrt{M_j
 using $\langle j|i\rangle=\delta_{ji}$, $\langle i|k\rangle=\delta_{ik}$ from the $B$-basis overlaps. This construction always works, so Naimark's theorem holds --- the same ``larger Hilbert space'' idea as purifications, now applied to \emph{measurements}: any POVM is really a projective measurement in disguise, once you're allowed to look at a bigger system.
 
 \section*{7. Quantum channels}
+\label{sec:7}
 A \textbf{quantum channel} $\mathcal E$ is the most general physical operation a quantum system can undergo --- it generalises unitary evolution to include noise, measurement back-action, and interactions with an environment.
 
 \textbf{Basic requirements on $\mathcal E$.} Any physical channel must be:
@@ -287,6 +311,7 @@ Here is a trick to find the Kraus operators for the channel induced by a unitary
 
 
 \subsection*{7.1 Examples of common channels}
+\label{sec:7.1}
 \begin{enumerate}
 \item \textbf{Unitary dynamics:} $\mathcal E(\cdot)=U(\cdot)U^\dagger$, single Kraus op.\ $A_0=U$; $\sum_iA_i^\dagger A_i=U^\dagger U=\ii$ \checkmark. On the Bloch ball, $\rho=\tfrac12(\ii+\mathbf r\cdot\boldsymbol\sigma)\mapsto\tfrac12(\ii+\mathbf s\cdot\boldsymbol\sigma)$ with $\mathbf s=O\mathbf r$ for an \emph{orthogonal} matrix $O$ (proof: $\mathrm{Tr}[(\mathbf s\cdot\boldsymbol\sigma)^2]=|\mathbf s|^2=\mathrm{Tr}[(U\mathbf r\cdot\boldsymbol\sigma U^\dagger)^2]=\mathrm{Tr}[(\mathbf r\cdot\boldsymbol\sigma)^2]=|\mathbf r|^2$, so $|\mathbf s|=|\mathbf r|$) --- orthogonal matrices are the real analogue of unitaries: \emph{rotations}. Explicitly, any qubit unitary is $U=e^{i\theta\,\mathbf n\cdot\boldsymbol\sigma}=\cos\theta\,\ii+i\sin\theta\,\mathbf n\cdot\boldsymbol\sigma$, and corresponds to a rotation of the Bloch vector about axis $\mathbf n$ by angle $2\theta$.
 \item \textbf{Isometric dynamics:} $\mathcal E(\cdot)=U(\cdot)U^\dagger$ with only $U^\dagger U=\ii$ (not necessarily $UU^\dagger=\ii$) --- $U$ can be an isometry, mapping into a \emph{larger} space. Unitaries are a special case of isometries. \emph{Example:} $U|0\rangle=\tfrac1{\sqrt2}(|0\rangle+|2\rangle)$, $U|1\rangle=\tfrac1{\sqrt2}(|1\rangle+|3\rangle)$: maps a 2-dim system into a 4-dim one.
@@ -308,7 +333,9 @@ Basically \emph{everything} in quantum theory can be thought of as a quantum cha
 \end{defbox}
 
 \section*{8. Channel representations: Stinespring \& Choi}
+\label{sec:8}
 \subsection*{8.1 Stinespring dilation}
+\label{sec:8.1}
 Any channel can be realised as a unitary interaction with an environment, followed by discarding the environment. \emph{Example (dephasing):} let the environment $E$ start in $|0\rangle_E$, and apply $U_{SE}|0\rangle_S|0\rangle_E=|0\rangle_S|0\rangle_E$, $U_{SE}|1\rangle_S|0\rangle_E=|1\rangle_S|1\rangle_E$ (a CNOT-like entangling unitary), then trace out $E$: $\mathrm{Tr}_E\big(U_{SE}(\rho\otimes|0\rangle\langle0|_E)U_{SE}^\dagger\big)$ reproduces $A_0=|0\rangle\langle0|,\ A_1=|1\rangle\langle1|$ exactly --- coherences vanish because the two branches leave orthogonal environment records.
 
 \begin{defbox}{Stinespring's Dilation Theorem}
@@ -329,6 +356,7 @@ Every channel $\mathcal E(\rho)=\sum_iA_i\rho A_i^\dagger$ can be written as $\m
 \emph{Proof sketch.} Define $U_{SE}$ by $|\psi\rangle_S|0\rangle_E\mapsto\sum_iA_i|\psi\rangle_S|i\rangle_E$; this preserves norms since $\sum_i\langle\psi|A_i^\dagger A_i|\psi\rangle=\langle\psi|\psi\rangle$ (isometry), and extends to a unitary on $S\otimes E$ by completing an orthonormal basis on the orthogonal complement. Tracing out $E$: $\mathrm{Tr}_E\big(U_{SE}|\psi\rangle\langle\psi|U_{SE}^\dagger\big)=\sum_iA_i|\psi\rangle\langle\psi|A_i^\dagger=\mathcal E(|\psi\rangle\langle\psi|)$. \emph{Converse / purification link:} this is precisely a purification of the channel's action on an input --- distinct Stinespring dilations of the same $\mathcal E$ are related by a unitary/isometry acting on $E$ alone (cf.\ non-uniqueness of purifications, Sec.\,5).
 
 \subsection*{8.2 The Choi representation}
+\label{sec:8.2}
 \textbf{Vectorisation:} fixing a basis, vectorising a matrix $M=\sum_{ij}M_{ij}|i\rangle\langle j|$ means stacking it into a vector $|M\rangle\!\rangle:=\sum_{ij}M_{ij}|i\rangle|j\rangle\in\mathcal H\otimes\mathcal H$ (``double-ket'').
 
 \begin{defbox}{Central vectorisation identity}
@@ -378,6 +406,7 @@ J(\mathcal E)&=(\mathcal E\otimes\mathcal I)\Big(\sum_{ij}|ii\rangle\langle jj|\
 \]
 
 \subsection*{8.3 Unitary mixing freedom}
+\label{sec:8.3}
 If $\{A_k\}$ and $\{B_i\}$ both represent the \emph{same} channel $\mathcal E$ (padding the shorter list with zero operators so the lists have equal length), they are related by
 \begin{defbox}{Kraus freedom}
 $B_i=\sum_kU_{ik}A_k$ for some unitary matrix $U$.
@@ -385,7 +414,9 @@ $B_i=\sum_kU_{ik}A_k$ for some unitary matrix $U$.
 \emph{Sketch:} both give the same Choi matrix, $\sum_k|A_k\rangle\!\rangle\langle\!\langle A_k|=J(\mathcal E)=\sum_i|B_i\rangle\!\rangle\langle\!\langle B_i|$; two decompositions of the same positive operator into (possibly non-orthogonal) vectors are always related by a unitary acting on the index --- the same freedom already met for ensemble decompositions of $\rho$ (Sec.\,4) and for the state-update operators $B_k$ in the measure-record channel (Sec.\,7).
 
 \section*{9. Complete positivity \& the Representer Theorem}
+\label{sec:9}
 \subsection*{9.1 Positivity vs.\ complete positivity}
+\label{sec:9.1}
 The original requirements on $\mathcal E$ (linearity, $\mathrm{Tr}(\mathcal E(\rho))=1$, $\mathcal E(\rho)=\mathcal E(\rho)^\dagger$, $\mathrm{eig}(\mathcal E(\rho))\ge0$) aren't quite enough: physically we also need to be able to apply $\mathcal E$ to \emph{part} of a larger state and still get a genuine state out, i.e.\ $(\mathcal E_A\otimes\mathcal I_B)(\rho_{AB})$ must be a valid quantum state for every extension $B$ and every $\rho_{AB}$.
 
 \begin{defbox}{Complete positivity}
@@ -394,6 +425,7 @@ $\mathcal E$ is \textbf{completely positive} if $\mathrm{eig}\big((\mathcal E\ot
 \emph{Classic counter-example (positive but not CP): transpose.} For a qubit, $\rho=\tfrac12(\ii+\mathbf r\cdot\boldsymbol\sigma)\mapsto\rho^{T}=\tfrac12(\ii+\tilde{\mathbf r}\cdot\boldsymbol\sigma)$ with $\tilde{\mathbf r}=(r_x,-r_y,r_z)$, still a valid Bloch vector, so transpose \emph{is} positive on single systems. But apply (transpose on $A$)$\otimes$(identity on $B$) to the maximally entangled state $|\phi^+\rangle\langle\phi^+|$: $(\mathcal E_T\otimes\mathcal I)(|\phi^+\rangle\langle\phi^+|)=\tfrac12\big(|\phi^+\rangle\langle\phi^+|+|\phi^-\rangle\langle\phi^-|+|\psi^+\rangle\langle\psi^+|-|\psi^-\rangle\langle\psi^-|\big)$, with eigenvalues $\{\tfrac12,\tfrac12,\tfrac12,-\tfrac12\}$ --- a \emph{negative} eigenvalue. So the partial transpose of an entangled state need not be a valid density matrix: $\mathcal E(X)=X^{T}$ is positive but \emph{not} completely positive.
 
 \subsection*{9.2 The Representer Theorem}
+\label{sec:9.2}
 \begin{defbox}{Representer Theorem}
 A channel $\mathcal E$ is (i) linear, (ii) completely positive $\big((\mathcal E\otimes\mathcal I)(\rho)\ge0\ \forall\rho\big)$, and (iii) trace-preserving $\big(\mathrm{Tr}[(\mathcal E\otimes\mathcal I)(\rho)]=1\big)$, \emph{if and only if} $\mathcal E(\rho)=\sum_iA_i\rho A_i^\dagger$ for some $\{A_i\}$ with $\sum_iA_i^\dagger A_i=\ii$.
 \end{defbox}
@@ -402,7 +434,9 @@ This closes the logical loop opened in Sec.\,7: Kraus form $\iff$ linear $+$ com
 
 
 \section*{10. Vectorisation as a tool: moments \& the Pauli transfer matrix}
+\label{sec:10}
 \subsection*{10.1 Superoperator (Liouville) matrices}
+\label{sec:10.1}
 Recall $\langle A,B\rangle_{HS}=\mathrm{Tr}(A^\dagger B)=\langle\!\langle A|B\rangle\!\rangle$, so expectation values vectorise directly: $\mathrm{Tr}(O\,\mathcal E(\rho))=\langle\!\langle O|\mathcal E(\rho)\rangle\!\rangle$, with $O$ Hermitian (an observable).
 \begin{defbox}{Superoperator matrix}
 For $\mathcal E(\rho)=\sum_kA_k\,\rho\,A_k^\dagger$ (Kraus form), $|\mathcal E(\rho)\rangle\!\rangle=\mathcal M_{\mathcal E}|\rho\rangle\!\rangle$ with $\mathcal M_{\mathcal E}:=\sum_kA_k\otimes A_k^*$ --- a single matrix acting on the vectorised state. (Unitary case: $\mathcal E(\rho)=U\rho U^\dagger\Rightarrow\mathcal M_{\mathcal E}=U\otimes U^*$.)
@@ -410,6 +444,7 @@ For $\mathcal E(\rho)=\sum_kA_k\,\rho\,A_k^\dagger$ (Kraus form), $|\mathcal E(\
 \textbf{Products \& concatenations become matrix products.} For $U=U_t\cdots U_1$: $\mathrm{Tr}(OU\rho U^\dagger)=\langle\!\langle O|(U_t\otimes U_t^*)\cdots(U_1\otimes U_1^*)|\rho\rangle\!\rangle=\langle\!\langle O|\mathcal M|\rho\rangle\!\rangle$ with $\mathcal M=\prod_jU_j\otimes U_j^*$ (right-to-left, matching operator order). Likewise for two channels $\mathcal E^{(i)}(\rho)=\sum_jk_j^{(i)}\rho k_j^{(i)\dagger}$: $\mathrm{Tr}(O\,\mathcal E_2(\mathcal E_1(\rho)))=\langle\!\langle O|\mathcal M_2\mathcal M_1|\rho\rangle\!\rangle$ --- composing channels is matrix multiplication of their superoperators.
 
 \subsection*{10.2 Averaging over random unitaries \& moments}
+\label{sec:10.2}
 $\mathbb E_\theta\,\mathrm{Tr}(U_\theta\rho U_\theta^\dagger O)=\langle\!\langle O|\,\mathbb E_\theta[U_\theta\otimes U_\theta^*]\,|\rho\rangle\!\rangle=:\langle\!\langle O|\mathcal M_1|\rho\rangle\!\rangle$ --- the \emph{first-order moment matrix} $\mathcal M_1:=\mathbb E_\theta[U_\theta\otimes U_\theta^*]$.
 
 \emph{Worked example (single-qubit $Z$-rotation average):} $U_\theta=e^{-i\theta Z/2}$, $\theta\sim\mathcal U(0,2\pi)$. Then $\mathcal E(\rho)=\int_0^{2\pi}\tfrac{d\theta}{2\pi}\,U_\theta\rho U_\theta^\dagger$ --- this \emph{is} the dephasing channel. Computing directly: $\mathcal M_1=\mathbb E_\theta\big[\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})\otimes\mathrm{diag}(e^{i\theta/2},e^{-i\theta/2})\big]=\mathrm{diag}\big(1,\,\mathbb E_\theta e^{-i\theta},\,\mathbb E_\theta e^{i\theta},\,1\big)=\mathrm{diag}(1,0,0,1)$, using $\mathbb E_\theta e^{\pm i\theta}=\tfrac1{2\pi}\int_0^{2\pi}e^{\pm i\theta}d\theta=0$. So $\mathcal M_1=|00\rangle\langle00|+|11\rangle\langle11|$ --- exactly the Choi-type matrix of the dephasing map.
@@ -422,9 +457,11 @@ $\mathbb E_\theta\,\mathrm{Tr}(U_\theta\rho U_\theta^\dagger O)=\langle\!\langle
 \emph{Variance:} $\mathrm{Var}\langle O\rangle=\langle\!\langle O^{\otimes2}|\mathcal M_2|\rho^{\otimes2}\rangle\!\rangle-\big(\langle\!\langle O|\mathcal M_1|\rho\rangle\!\rangle\big)^2$.
 
 \subsection*{10.3 Generic maps from their action on a basis}
+\label{sec:10.3}
 Any linear map is fixed by $\mathcal E(|i\rangle\langle j|)=\sum_{k\ell}C_{k\ell}^{ij}|k\rangle\langle\ell|$; writing $\rho=\sum_{ij}\rho_{ij}|i\rangle\langle j|$ gives $\mathcal E(\rho)=\sum_{ijk\ell}\rho_{ij}C_{k\ell}^{ij}|k\rangle\langle\ell|$, i.e.\ vectorised, $|\mathcal E(\rho)\rangle\!\rangle=\mathcal M_{\mathcal E}|\rho\rangle\!\rangle$ with $\mathcal M_{\mathcal E}=\sum_{ijk\ell}C_{k\ell}^{ij}\,|k\ell\rangle\!\rangle\langle\!\langle ij|$. \emph{Example:} transpose, $\mathcal E(|i\rangle\langle j|)=|j\rangle\langle i|$, gives $\mathcal M_{\mathcal E}=\sum_{ij}|ji\rangle\!\rangle\langle\!\langle ij|=\mathrm{SWAP}$.
 
 \subsection*{10.4 Pauli-basis vectorisation \& the Pauli Transfer Matrix}
+\label{sec:10.4}
 So far vectorisation used $|i\rangle\langle j|\to|ij\rangle\!\rangle$ (computational basis). An equally useful choice: the (normalised) \textbf{Pauli basis} $\hat P_i:=P_i/\sqrt2$ for $P_i\in\{\ii,X,Y,Z\}$ (or Pauli \emph{strings} on more qubits, e.g.\ $\ii\otimes Z\otimes X\otimes\ii\otimes Y$), satisfying $\mathrm{Tr}(\hat P_i^\dagger\hat P_j)=\delta_{ij}$; map $\hat P_i\mapsto|i\rangle$. For $A=\sum_ia_i\hat P_i$, $|A\rangle\!\rangle_P:=\sum_ia_i|i\rangle$ --- e.g: a real coefficient vector $(a_0,a_1,a_2,a_3)$ for one qubit.
 
 \begin{defbox}{Pauli Transfer Matrix (PTM)}
@@ -445,7 +482,9 @@ S = \sum_i \ket{\hat{P}_i}\!\rangle\!\bra{i}
 
 
 \section*{11. Shot noise \& estimator statistics}
+\label{sec:11}
 \subsection*{11.1 Estimators and their variance}
+\label{sec:11.1}
 Given access to copies of $\rho$ on a quantum computer, estimate $\langle M\rangle=\mathrm{Tr}(\rho M)$ for $M=\sum_m\lambda_m|\lambda_m\rangle\langle\lambda_m|$: measure $\rho$ in the eigenbasis of $M$ and average. \textbf{Estimator:} $\hat M_N:=\tfrac1N\sum_{s=1}^N\lambda_{m(s)}$, where $\lambda_{m(s)}$ is the outcome of the $s$-th shot.
 
 \textbf{Unbiasedness:} $Bias(\hat\theta, \theta) =\mathbb E(\hat{\theta}) -\theta $ then $\mathbb E(\hat M_N)=\tfrac1N\sum_s\mathbb E(\lambda_{m(s)})=\tfrac1N\sum_s\mathrm{Tr}(\rho M)=\mathrm{Tr}(\rho M)$ (each shot has $\mathbb E(\lambda_{m(s)})=\sum_m\lambda_m\,p(m(s))=\mathrm{Tr}(\rho M)$).
@@ -467,6 +506,7 @@ giving:
 \emph{Remark:} $\mathrm{Var}_\rho(M)$ is invariant under a joint change of basis $M\to UMU^\dagger,\ \rho\to U\rho U^\dagger$ (trace is conjugation-invariant) --- two circuits measuring ``the same'' observable in different bases converge at exactly the same rate.
 
 \subsection*{11.2 Example: estimating an overlap $|\langle\chi|\phi\rangle|^2$}
+\label{sec:11.2}
 Two circuits, same target quantity, different statistics.
 \begin{enumerate}
 \item \textbf{Loschmidt echo:} $|\langle\chi|\phi\rangle|^2=\langle\chi|R_\phi^\dagger|0\rangle\langle0|R_\phi|\chi\rangle$ (apply $R_\phi^\dagger$, measure $M=|0\rangle\langle0|$ on $\rho=R_\phi|\chi\rangle\langle\chi|R_\phi^\dagger$). $M^2=M\Rightarrow\mathrm{Var}_\rho(M)=\mathrm{Tr}(\rho M)-\mathrm{Tr}(\rho M)^2=p-p^2$, with $p:=|\langle\phi|\chi\rangle|^2$.
@@ -475,6 +515,7 @@ Two circuits, same target quantity, different statistics.
 $p-p^2\le1-p^2$ for $p\in[0,1]$: the Loschmidt-echo circuit always converges at least as fast (or equally fast).
 
 \subsection*{11.3 SWAP operator and expectation value}
+\label{sec:11.3}
 The idea is that $\Tr(\rho\sigma)$ is the expectation value of the SWAP operator $F$ in the state $\rho\otimes\sigma$:
 \[
 \Tr(\rho\sigma) = \Tr\!\big[F(\rho\otimes\sigma)\big] = \langle F\rangle_{\rho\otimes\sigma}
@@ -488,6 +529,7 @@ With $F = \sum_{i,j}\ket{ij}\!\bra{ji}$:
 \]
 
 \subsection*{11.4 Concentration inequalities \& sample complexity}
+\label{sec:11.4}
 \begin{defbox}{Markov's inequality}
 For $Z\ge0$ and $t>0$: $\ \mathbb P(Z\ge t)\le\dfrac{\mathbb E(Z)}{t}$.
 \end{defbox}
@@ -505,7 +547,9 @@ $\mathbb P\big(|\hat M_N-\langle M\rangle|\ge\varepsilon\big)\le2\exp\!\Big(\dfr
 
 
 \section*{12. Distinguishing quantum states \& matrix norms}
+\label{sec:12}
 \subsection*{12.1 State discrimination via POVM}
+\label{sec:12.1}
 Given $\rho_0$ or $\rho_1$ (equal priors), perform a binary POVM $\{M_0,M_1=\ii-M_0\}$ to answer ``is the state $\rho_0$?''\ (outcome $0\Rightarrow$ guess $\rho_0$, outcome $1\Rightarrow$ guess $\rho_1$):
 \begin{align*}
 P_{\rm correct}&=\tfrac12\big[\mathrm{Tr}(M_0\rho_0)+\mathrm{Tr}(M_1\rho_1)\big]=\tfrac12\mathrm{Tr}\big(M_0(\rho_0-\rho_1)+\rho_1\big)\\
@@ -514,6 +558,7 @@ P_{\rm correct}&=\tfrac12\big[\mathrm{Tr}(M_0\rho_0)+\mathrm{Tr}(M_1\rho_1)\big]
 Want $M_0$ maximising this. \emph{Simple example:} $\rho_0=|0\rangle\langle0|,\ \rho_1=|1\rangle\langle1|$ (orthogonal). Take $M_0=|0\rangle\langle0|$: $P_{\rm correct}=1$ --- orthogonal states are perfectly distinguishable.
 
 \subsection*{12.2 Single-qubit case: Bloch-vector distance}
+\label{sec:12.2}
 For $\rho_i=\tfrac12(\ii+\mathbf r_i\cdot\boldsymbol\sigma)$, write $M=a(\ii+\hat{\mathbf x}\cdot\boldsymbol\sigma)$: $P_{\rm correct}=\tfrac12+\tfrac a2\,\hat{\mathbf x}\cdot(\mathbf r_0-\mathbf r_1)$. Requiring $\{M,\ii-M\}$ to be a valid POVM forces $a=\tfrac12$; maximising over $\hat{\mathbf x}$ gives $\hat{\mathbf x}_{\rm opt}=(\mathbf r_0-\mathbf r_1)/|\mathbf r_0-\mathbf r_1|$, so
 \[
 M_{\rm opt}=\tfrac12\big(\ii+\hat{\mathbf x}_{\rm opt}\cdot\boldsymbol\sigma\big),\qquad P_{\rm correct}^{\rm opt}=\tfrac12+\tfrac14|\mathbf r_0-\mathbf r_1|
@@ -521,6 +566,7 @@ M_{\rm opt}=\tfrac12\big(\ii+\hat{\mathbf x}_{\rm opt}\cdot\boldsymbol\sigma\big
 --- discrimination power set entirely by the Bloch-vector distance.
 
 \subsection*{12.3 General case: optimal discrimination \& trace distance}
+\label{sec:12.3}
 For arbitrary $\rho_0,\rho_1$ (any dimension): $P_{\rm correct}^{\rm opt}=\tfrac12\big[1+\max_{0\le M\le\ii}\mathrm{Tr}(M(\rho_0-\rho_1))\big]$. Since $\rho_0-\rho_1$ is Hermitian, decompose $\rho_0-\rho_1=\sum_i\lambda_i|\lambda_i\rangle\langle\lambda_i|=P_+-P_-$ with $P_+:=\sum_{\lambda_i>0}\lambda_i|\lambda_i\rangle\langle\lambda_i|\ge0$, $P_-:=-\sum_{\lambda_i<0}\lambda_i|\lambda_i\rangle\langle\lambda_i|\ge0$. The maximum over $0\le M\le\ii$ is attained at $M_{\rm opt}=\Pi_+:=\sum_{\lambda_i>0}|\lambda_i\rangle\langle\lambda_i|$ (projector onto the positive-eigenvalue subspace):
 
 \begin{defbox}{Optimal discrimination \& trace distance}
@@ -528,6 +574,7 @@ $P_{\rm correct}^{\rm opt}=\tfrac12\big(1+\mathrm{Tr}(P_+)\big)=\tfrac12\Big(1+\
 \end{defbox}
 
 \subsection*{12.4 Matrix norms \& the Schatten family}
+\label{sec:12.4}
 A \textbf{matrix norm} $\|\cdot\|:K^{m\times n}\to\mathbb R$ satisfies $\|A\|\ge0$; $\|A+B\|\le\|A\|+\|B\|$; $\|\lambda A\|=|\lambda|\,\|A\|$; $\|A\|=0\iff A=0$. Taking $A=X_0-X_1$ turns any such norm into an operationally meaningful distance measure.
 
 \begin{defbox}{Schatten $p$-norms}
@@ -540,7 +587,9 @@ $\|A\|_p:=\big(\sum_i|\lambda_i(A)|^p\big)^{1/p}$, where $\lambda_i(A)$ are the 
 \end{enumerate}
 
 \section*{13. Entropy \& information}
+\label{sec:13}
 \subsection*{13.1 Shannon entropy \& the Noiseless Coding Theorem}
+\label{sec:13.1}
 \begin{defbox}{Shannon entropy}
 For a random variable $X$ taking value $x$ with probability $p_x$: $H(X):=-\sum_xp_x\log p_x$ --- the uncertainty about $X$ before measuring it, the average surprise on learning $X$, the amount of information gained on learning $X$.
 \end{defbox}
@@ -557,6 +606,7 @@ A source emitting symbols $x_k$ with probability $p_k$ produces, over $n$ uses, 
 So $\approx2^{nH(p)}$ typical strings exist; labelling each with a positive integer needs only $nH(p)$ bits. (General alphabet: \#typical strings $=n!/\prod_k(np_k)!\Rightarrow nH(X)$ bits suffice.)
 
 \subsection*{13.2 Joint \& conditional entropy, mutual information}
+\label{sec:13.2}
 Two r.v.s $X,Y$ with joint distribution $p(x,y)$: $H(X,Y)=-\sum_{x,y}p(x,y)\log p(x,y)$.
 
 \textbf{Conditional entropy:} $H(X|Y):=H(X,Y)-H(Y)$ --- uncertainty left in $X$ once $Y$ is known.
@@ -566,24 +616,28 @@ Two r.v.s $X,Y$ with joint distribution $p(x,y)$: $H(X,Y)=-\sum_{x,y}p(x,y)\log 
 Read off the Venn diagram: $0\le H(X|Y)\le H(X)$; $H(X|Y)\ne H(Y|X)$ in general; $0\le H(X\!:\!Y)\le\min(H(X),H(Y))$.
 
 \subsection*{13.3 Relative entropy}
+\label{sec:13.3}
 \begin{defbox}{Relative entropy (KL divergence)}
 $H\big(p(x)\,\|\,q(x)\big):=\sum_xp(x)\log\dfrac{p(x)}{q(x)}\ge0$.
 \end{defbox}
 \emph{Example:} $H\big(p(x)\,\|\,\tfrac{\ii}d\big)=-H(X)+\log d$ --- how far $p$ is from uniform.
 
 \subsection*{13.4 Von Neumann entropy}
+\label{sec:13.4}
 \begin{defbox}{Von Neumann entropy}
 $S(\rho):=-\mathrm{Tr}(\rho\log\rho)$. If $\rho=\sum_i\lambda_i|\lambda_i\rangle\langle\lambda_i|$, $S(\rho)=-\sum_i\lambda_i\log\lambda_i=H(\{\lambda_i\})$ --- the Shannon entropy of the eigenvalue spectrum. $\rho^{\otimes n}$ can be compressed into a state living in a subspace of dimension $\approx2^{nS(\rho)}$ (quantum analogue of the coding theorem).
 \end{defbox}
 \textbf{Properties:} $S(|\psi\rangle\langle\psi|)=0$ (pure states only); $S(U\rho U^\dagger)=S(\rho)$ (basis-independent); \emph{entropy of measurement} --- measuring $M=\sum_jm_j|m_j\rangle\langle m_j|$ gives outcome $Y=m_j$ w.p.\ $p(m_j)=\langle m_j|\rho|m_j\rangle$, and $H(Y)\ge S(\rho)$ (exposing $\rho$ in any basis can only add entropy, via decoherence); \textbf{additivity (product states):} $S(\rho_A\otimes\rho_B)=S(\rho_A)+S(\rho_B)$; \textbf{triangle (Araki--Lieb) inequality (incl.\ subadditivity):} $|S(\rho_A)-S(\rho_B)|\le S(\rho_{AB})\le S(\rho_A)+S(\rho_B)$; \textbf{concavity:} $S\big(\sum_ip_i\rho_i\big)\ge\sum_ip_iS(\rho_i)$.
 
 \subsection*{13.5 Quantum conditional entropy \& mutual information}
+\label{sec:13.5}
 $S(\rho_{AB})=-\mathrm{Tr}(\rho_{AB}\log\rho_{AB})$; \textbf{conditional entropy} $S(A|B):=S(\rho_{AB})-S(\rho_B)$; \textbf{mutual information} $S(A\!:\!B):=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$.
 
 \emph{Striking example:} $\rho_{AB}=|\phi^+\rangle\langle\phi^+|$ (pure, maximally entangled) $\Rightarrow S(\rho_{AB})=0$; $\rho_B=\ii/2\Rightarrow S(\rho_B)=\log2=1$. So $S(A|B)=0-1=-1$ --- a \emph{negative} conditional entropy, impossible classically ($H(X|Y)\ge0$ always), and a direct signature of entanglement.
 
 
 \subsection*{13.6 Quantum relative entropy}
+\label{sec:13.6}
 \begin{defbox}{Quantum relative entropy}
 $S(\rho\|\sigma):=\mathrm{Tr}(\rho\log\rho-\rho\log\sigma)=\sum_i\lambda_i\Big(\log\lambda_i-\sum_j|\langle\mu_j|\lambda_i\rangle|^2\log\mu_j\Big)$, for $\rho=\sum_i\lambda_i|\lambda_i\rangle\langle\lambda_i|,\ \sigma=\sum_j\mu_j|\mu_j\rangle\langle\mu_j|$.
 \end{defbox}
@@ -594,6 +648,7 @@ $S\big(\mathcal E(\rho)\,\|\,\mathcal E(\sigma)\big)\le S(\rho\|\sigma)\quad\for
 \end{defbox}
 
 \subsection*{13.7 Fidelity \& Uhlmann's theorem}
+\label{sec:13.7}
 \begin{defbox}{Fidelity}
 $F(\rho,\sigma):=\mathrm{Tr}\Big(\sqrt{\rho^{1/2}\sigma\rho^{1/2}}\Big)^2$.
 \end{defbox}
@@ -608,7 +663,9 @@ $F(\rho_S,\sigma_S)=\max_{|\chi\rangle_{RS},|\phi\rangle_{RS}}|\langle\chi|\phi\
 \textbf{Data processing (fidelity version):} $F(\mathcal E(\rho),\mathcal E(\sigma))\ge F(\rho,\sigma)\ \forall\mathcal E$ --- channels can only increase fidelity (opposite direction to the trace-distance DPI, since fidelity measures closeness rather than distance).
 
 \section*{14. Resource theories}
+\label{sec:14}
 \subsection*{14.1 Motivation \& general framework}
+\label{sec:14.1}
 Many physical properties are captured by a single Hermitian observable (energy, spin, \dots). But some useful notions --- \emph{entanglement}, \emph{coherence}, ``non-classicality'' --- are not eigenvalues of any one operator; they are properties of a state \emph{relative to a context} (e.g.\ relative to what two separated parties can do). \textbf{Resource theories} pin these elusive notions down operationally, by specifying not what the property \emph{is}, but what \emph{cannot create it}.
 
 \begin{defbox}{Free operations \& resource states}
@@ -627,6 +684,7 @@ $M:\mathcal D\to\mathbb R$ is a \textbf{resource measure} if $M(\rho)\ge M(\math
 \textbf{Simulation via resources:} a resource state can act like fuel, letting you implement an otherwise-forbidden channel $\mathcal E\notin\mathcal F$ ``for free'' once you're willing to spend it: this is possible iff there exists a genuinely free operation $\tilde{\mathcal E}\in\mathcal F$ and a resource state $\sigma$ with $\mathrm{Tr}_R\big(\tilde{\mathcal E}(\rho\otimes\sigma)\big)=\mathcal E(\rho)\ \ \forall\rho$ --- i.e.\ $\mathcal E$ itself is recovered by acting freely on the system \emph{together with} the resource, then discarding the leftover register $R$.
 
 \subsection*{14.2 Case study: entanglement \& LOCC}
+\label{sec:14.2}
 Take two separated parties, Alice and Bob. Physically, each can do \emph{anything} to their own system, and they can phone each other --- but there is no quantum channel connecting them directly. These two allowances together are called \textbf{LOCC} (Local Operations and Classical Communication), and they define the free operations for the resource theory of \emph{entanglement}.
 
 \begin{defbox}{LOCC}
@@ -666,7 +724,9 @@ On outcome 1 they do nothing.
 \emph{Remark:} every $2$-qubit pure state has a Schmidt decomposition of exactly this form $\cos\theta|00\rangle+\sin\theta|11\rangle$ in \emph{some} local basis, and rotating into that basis is itself a free (local) operation. So the protocol above shows $|\Phi^+\rangle$ can reach \emph{any} $2$-qubit pure state via LOCC --- it sits at the top of the partial order, the maximally resourceful state for this system size.
 
 \section*{15. Majorization theory}
+\label{sec:15}
 \subsection*{15.1 Majorization}
+\label{sec:15.1}
 \begin{defbox}{Majorization}
 Let $\mathbf x,\mathbf y\in\mathbb R^N$ and let $\mathbf x^\downarrow$ denote $\mathbf x$ with its entries reordered in decreasing order, $\mathbf x^\downarrow=(x_1^\downarrow,\dots,x_N^\downarrow)$. Then $\mathbf x$ is \textbf{majorized by} $\mathbf y$, written $\mathbf x\prec\mathbf y$, iff
 \begin{enumerate}[nosep]
@@ -685,6 +745,7 @@ More generally, for \emph{any} probability distribution $\mathbf p=(p_1,\dots,p_
 the uniform distribution is the least concentrated, a point mass the most.
 
 \subsection*{15.2 Nielsen's majorization theorem}
+\label{sec:15.2}
 \begin{defbox}{Nielsen's theorem}
 Let $|\phi\rangle_{AB}\in\mathcal H_A\otimes\mathcal H_B$, and define $\lambda(\phi):=$ the vector of eigenvalues of $\rho_A=\mathrm{Tr}_B\big(|\phi\rangle\langle\phi|_{AB}\big)$. Then
 \[
@@ -696,6 +757,7 @@ In words: the partial order LOCC induces on pure bipartite states \emph{coincide
 \textbf{Corollary (maximally entangled state is universal):} the maximally entangled state $|\Omega\rangle_{AB}=\tfrac1{\sqrt d}\sum_{i=0}^{d-1}|ii\rangle_{AB}$ has flat spectrum $\lambda(\Omega)=(\tfrac1d,\dots,\tfrac1d)$, which by 15.1 is majorized by \emph{every} spectrum of the same dimension, $\lambda(\Omega)\prec\lambda(\phi)\ \forall\,|\phi\rangle$. Hence $|\Omega\rangle_{AB}\xrightarrow{\rm LOCC}|\phi\rangle$ for \emph{any} $|\phi\rangle$: $|\Omega\rangle$ sits at the very top of the LOCC partial order, confirming it is the maximally resourceful state.
 
 \subsection*{15.3 Asymptotic conversion rates}
+\label{sec:15.3}
 \begin{defbox}{Reversible interconversion at rate $S(\rho_A)$}
 As $N\to\infty$, $N$ copies of any $|\phi\rangle_{AB}$ interconvert \emph{reversibly} with maximally entangled pairs:
 \[
@@ -732,6 +794,7 @@ i.e.\ $\binom N{\lambda N}=2^{S(\rho_A)N}$. A \& B each locally relabel their $2
 \textbf{Dilution (singlets $\to N$ copies), via teleportation.} Simply run the protocol backwards: (1) \emph{local operations} --- Alice locally prepares $N$ copies of $|\phi\rangle_{A,A_2}$; (2) she compresses her $N$ qubits down to $NS(\rho_A)$ qubits and \emph{teleports} them to Bob using $NS(\rho_A)$ pre-shared singlets (this step is LOCC); (3) \emph{local operations} --- Bob locally decompresses to recover $|\phi\rangle_{AB}^{\otimes N}$.
 
 \subsection*{15.4 Measures of entanglement}
+\label{sec:15.4}
 \begin{defbox}{Requirements for an entanglement measure $E$}
 \begin{enumerate}[nosep]
 \item \textbf{LOCC-monotone}: $|\phi_1\rangle\xrightarrow{\rm LOCC}|\phi_2\rangle\ \Rightarrow\ E(|\phi_1\rangle)\ge E(|\phi_2\rangle)$.
@@ -754,9 +817,11 @@ E(|\phi\rangle)=S(\rho_A).\qquad\blacksquare
 
 
 \section*{16. Detecting mixed-state entanglement}
+\label{sec:16}
 Mixed-state entanglement is much harder to characterise than pure-state entanglement --- it is still, in general, an open problem. In particular the entanglement entropy $S(\rho_A)$ is \emph{not} a good measure here: two states with very different entanglement content can share the same marginal entropy (e.g.\ $|\Phi^+\rangle\langle\Phi^+|$ and the fully mixed state $\ii/4$ have the same $S(\rho_A)$).
 
 \subsection*{16.1 Entanglement witnesses}
+\label{sec:16.1}
 \begin{defbox}{Separable states}
 $\mathcal D_{\rm sep}:=\big\{\rho_{AB}\ \text{s.t.}\ \rho_{AB}=\sum_kp_k\,\sigma_A^k\otimes\tau_B^k\big\}$, $\{p_k\}$ a probability distribution. $\mathcal D_{\rm sep}$ is a \emph{convex set}, contained in the larger convex set $\mathcal D$ of all bipartite quantum states.
 \end{defbox}
@@ -773,6 +838,7 @@ $W$ is Hermitian with $\mathrm{Tr}(W\sigma_{AB})\ge0\ \ \forall\,\sigma_{AB}\in\
 So: for \emph{any} entangled $\rho_{AB}$ there exists such a $W$, and if $\mathrm{Tr}(W\rho_{AB})<0$ for some witness $W$, then $\rho_{AB}$ is \emph{certified entangled}. The converse direction does not hold for a fixed $W$: if $\mathrm{Tr}(W\rho_{AB})\ge0$, $\rho_{AB}$ could still be entangled or separable (a witness only \emph{detects}, it does not fully classify).
 
 \subsection*{16.2 The Peres--Horodecki (PPT) criterion}
+\label{sec:16.2}
 \textbf{Core idea:} recall the Choi--Jamio\l kowski representation, associating a channel $\phi$ to a positive operator $J(\phi):=(\phi\otimes\ii)\big(|{\rm vec}(\ii)\rangle\langle{\rm vec}(\ii)|\big)$; the converse map is $\phi(X)=\mathrm{Tr}_2\big((\ii\otimes X^T)J\big)$. Using this equivalence, the statement ``we can always find a positive operator $W$ such that $\mathrm{Tr}(W\rho_{AB})<0\Rightarrow\rho_{AB}$ entangled'' converts into a statement about finding \emph{positive but not necessarily completely positive} superoperators.
 
 \begin{defbox}{Entanglement via positive maps}
